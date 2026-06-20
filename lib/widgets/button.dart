@@ -8,6 +8,8 @@ class CustomButton extends StatelessWidget {
   final double heightButton;
   final double titleSize;
   final double rounded;
+  final Color bgButton;
+  final Color fontColor;
 
   const CustomButton({
     super.key,
@@ -17,6 +19,8 @@ class CustomButton extends StatelessWidget {
     this.widthButton = double.infinity,
     this.titleSize = 16,
     this.rounded = 20,
+    this.bgButton = Colors.black,
+    this.fontColor = Colors.white,
   });
 
   @override
@@ -27,7 +31,7 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.black,
+          backgroundColor: bgButton,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadiusGeometry.circular(rounded),
           ),
@@ -37,7 +41,7 @@ class CustomButton extends StatelessWidget {
           style: GoogleFonts.poppins(
             fontWeight: FontWeight.w600,
             fontSize: titleSize,
-            color: Colors.white,
+            color: fontColor,
           ),
         ),
       ),

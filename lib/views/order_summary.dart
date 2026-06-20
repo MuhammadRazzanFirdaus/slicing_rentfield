@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:sewa_lapangan/views/payment_method.dart';
+import 'package:sewa_lapangan/widgets/app_bar.dart';
 import 'package:sewa_lapangan/widgets/button.dart';
 
 class OrderSummary extends StatelessWidget {
@@ -10,15 +12,9 @@ class OrderSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: Text(
-          "Order Summary",
-          style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 20),
-        ),
-        centerTitle: true,
-        elevation: 2,
-        shadowColor: Colors.black,
-        surfaceTintColor: Colors.transparent,
+      appBar: customAppBar(
+        title: "Order Summary",
+        automaticallyImplyLeading: true,
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -212,7 +208,12 @@ class OrderSummary extends StatelessWidget {
               SizedBox(height: 30),
               CustomButton(
                 textButton: "Choose Payment Method",
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => PaymentMethod()),
+                  );
+                },
                 rounded: 15,
               ),
             ],

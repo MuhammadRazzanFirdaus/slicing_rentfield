@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:sewa_lapangan/widgets/app_bar.dart';
 import 'package:sewa_lapangan/widgets/card.dart';
 
 class HomePage extends StatelessWidget {
@@ -9,22 +9,18 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: Text(
-          "Sport Courts",
-          style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 20),
-        ),
-        centerTitle: true,
-        automaticallyImplyLeading: false,
+      appBar: customAppBar(
+        title: "Sport Courts",
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 10),
             child: Icon(Icons.shopping_cart_outlined),
           ),
         ],
+        automaticallyImplyLeading: false
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: ListView.separated(
           itemCount: 6,
           separatorBuilder: (context, index) {
